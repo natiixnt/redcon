@@ -8,14 +8,14 @@
 # To use the gateway server:
 #   docker run --rm -p 8787:8787 redcon gateway --host 0.0.0.0 --port 8787
 
-FROM python:3.12-slim AS builder
+FROM python:3.15-slim AS builder
 
 WORKDIR /app
 COPY pyproject.toml ./
 COPY redcon/ redcon/
 RUN pip install --no-cache-dir .
 
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 LABEL org.opencontainers.image.title="Redcon CLI"
 LABEL org.opencontainers.image.description="Deterministic context budgeting for coding-agent workflows"
