@@ -93,6 +93,6 @@
       "score": 2.85
     }
   ],
-  "repo": "/home/dev/ContextBudget/examples/language-aware/repo",
+  "repo": "/home/dev/redcon/examples/language-aware/repo",
   "task": "refactor auth exports"
 }

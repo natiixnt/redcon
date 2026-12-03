@@ -1,7 +1,7 @@
 # Redcon Summary Report
 
 Task: refactor auth exports
-Repository: /home/dev/ContextBudget/examples/language-aware/repo
+Repository: /home/dev/redcon/examples/language-aware/repo
 Generated at: 2026-03-12T19:47:21.954995+00:00
 
 - Estimated input tokens: 166

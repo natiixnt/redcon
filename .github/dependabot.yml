@@ -13,8 +13,9 @@ updates:
       all-pip:
         patterns: ["*"]
 
+  # The VS Code extension. There is no /dashboard package in this repo.
   - package-ecosystem: "npm"
-    directory: "/dashboard"
+    directory: "/vscode-redcon"
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 3
@@ -22,11 +23,8 @@ updates:
       - "dependencies"
     commit-message:
       prefix: "chore(deps):"
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
     groups:
-      all-npm:
+      vscode-npm:
         patterns: ["*"]
 
   - package-ecosystem: "github-actions"
@@ -41,3 +39,14 @@ updates:
     groups:
       all-actions:
         patterns: ["*"]
+
+  # Dockerfile and Dockerfile.mcp at the repository root.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore(deps):"

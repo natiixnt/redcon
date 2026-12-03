@@ -1,7 +1,7 @@
 # Redcon Pack Report
 
 Task: tighten auth middleware token validation
-Repository: /home/dev/ContextBudget/examples/risky-auth-change/repo
+Repository: /home/dev/redcon/examples/risky-auth-change/repo
 Max tokens: 1500
 
 ## Budget

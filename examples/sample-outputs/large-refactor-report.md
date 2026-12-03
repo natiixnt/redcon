@@ -1,7 +1,7 @@
 # Redcon Summary Report
 
 Task: large service layer refactor
-Repository: /home/dev/ContextBudget/examples/large-refactor/repo
+Repository: /home/dev/redcon/examples/large-refactor/repo
 Generated at: 2026-03-12T19:45:56.375103+00:00
 
 - Estimated input tokens: 80
