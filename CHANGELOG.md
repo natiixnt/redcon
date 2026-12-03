@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `redcon brief`: a deterministic, task-independent repository brief (module
+  geography, central modules, entry points, test layout, build and config
+  files), capped at 2,000 tokens by default. `redcon brief --check PATH` exits
+  nonzero when a committed brief is missing or stale. No per-task file ranking.
+  Phase A only: the agent-run arm is pre-registered and has not been run
+  (`docs/research/exp7-repo-brief.md`).
+- CI job `mcp` installs `redcon[mcp]` and checks the server against the pinned
+  MCP SDK.
+
 ### Fixed
 
 - `redcon_compress` now compresses the file it was asked for. It used to pack only
@@ -15,6 +26,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `run_pack` take a new optional `only_paths` argument that restricts the pack to
   the given files (still subject to scan ignore and secret rules); a requested
   file with no relevance to the task is packed with score 0.
+- `redcon benchmark-report` Markdown footer linked to `github.com/natiixnt/Redcon`.
+  It now links to `https://github.com/natiixnt/redcon`.
+
+### Changed
+
+- `pyproject.toml` declares the license as the SPDX expression `FSL-1.1-MIT`.
+  The license text is unchanged.
+- README lead, measured-number table, and MCP client snippets. Command-compressor
+  percentages in the README now match `docs/benchmarks/cmd` (generated
+  2026-04-27). The previous table quoted figures, including a kubectl-events
+  91.5% and a +8.3% cross-call saving, that are not in those artifacts.
+- Dependabot: the npm entry pointed at `/dashboard`, which is not in this
+  repository. It now covers `vscode-redcon`, and Dockerfiles are included.
 
 ## [1.18.0] - 2026-08-14
 

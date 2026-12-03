@@ -1,6 +1,6 @@
 ---
 name: Feature Request
-about: Suggest a new feature or improvement for ContextBudget
+about: Suggest a new feature or improvement for Redcon
 title: "[FEATURE] "
 labels: enhancement
 assignees: ''

@@ -7,7 +7,8 @@
 ## Quick Start
 
 ```bash
-pip install -e .[dev]
+pip install "redcon[mcp]"
+redcon init
 
 # Rank relevant files
 redcon plan "add caching to search API" --repo .
@@ -18,6 +19,8 @@ redcon pack "add caching to search API" --repo . --max-tokens 30000
 # Summarize the run artifact
 redcon report run.json
 ```
+
+Working on redcon itself: `python -m pip install -e ".[dev]"` from a checkout, then `pytest`.
 
 ---
 

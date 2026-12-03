@@ -1,7 +1,7 @@
 {
   "command": "benchmark",
   "task": "Add JWT authentication middleware to protect task and user API routes",
-  "repo": "/home/dev/ContextBudget/benchmarks/dataset",
+  "repo": "/home/dev/redcon/benchmarks/dataset",
   "max_tokens": 8000,
   "top_files": 20,
   "baseline_full_context_tokens": 12228,

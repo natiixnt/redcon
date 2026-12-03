@@ -17,6 +17,13 @@ Requires the `mcp` extra:
 pip install "redcon[mcp]"
 ```
 
+The extra is pinned to `mcp>=1.0,<2`. The server uses the 1.x low-level
+`Server` decorators (`list_tools`, `call_tool`, `create_initialization_options`,
+stdio `server.run`). Those decorators are present on mcp 1.30.0, the newest
+1.x release as of December 2026. mcp 2.3.0 replaced them with constructor
+callbacks (`on_list_tools`, `on_call_tool`) and moved protocol types to the
+`mcp_types` package, so 2.x is excluded on purpose.
+
 ### Registering
 
 ```bash
@@ -50,6 +57,10 @@ the IDE or agent session after installing so it picks up the new tools.
 
 Every pack triggered through MCP lands in `.redcon/runs/`, so the
 VS Code extension picks it up automatically.
+
+`redcon_run` and `redcon_quality_check` execute shell commands. Both stay
+off unless `REDCON_MCP_ENABLE_RUN=1` is set in the server's environment.
+The runner's schema allowlist picks a compressor. It is not a sandbox.
 
 ### Determinism
 

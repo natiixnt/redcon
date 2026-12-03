@@ -1,6 +1,6 @@
 # context-eval results
 
-Repository: `ContextBudget` | Token budget: 24,000 | Tasks: 33 (from real git history) | Generated: 2026-07-07
+Repository: `redcon` (this repository) | Token budget: 24,000 | Tasks: 33 (from real git history) | Generated: 2026-07-07
 
 ## Aggregate
 

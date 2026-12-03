@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from redcon.cli import main
@@ -24,7 +23,15 @@ def test_cli_export_to_stdout(tmp_path: Path, monkeypatch, capsys) -> None:
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(
         "sys.argv",
-        ["redcon", "pack", "update auth", "--repo", str(repo), "--out-prefix", str(tmp_path / "run")],
+        [
+            "redcon",
+            "pack",
+            "update auth",
+            "--repo",
+            str(repo),
+            "--out-prefix",
+            str(tmp_path / "run"),
+        ],
     )
     assert main() == 0
     capsys.readouterr()  # clear pack output
@@ -47,7 +54,15 @@ def test_cli_export_to_file(tmp_path: Path, monkeypatch, capsys) -> None:
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(
         "sys.argv",
-        ["redcon", "pack", "update auth", "--repo", str(repo), "--out-prefix", str(tmp_path / "erun")],
+        [
+            "redcon",
+            "pack",
+            "update auth",
+            "--repo",
+            str(repo),
+            "--out-prefix",
+            str(tmp_path / "erun"),
+        ],
     )
     assert main() == 0
     capsys.readouterr()
@@ -89,7 +104,10 @@ def test_cli_init_generates_ci_workflow(tmp_path: Path, monkeypatch, capsys) -> 
     )
     assert main() == 0
 
-    assert (repo / "redcon.toml").exists()
+    config = (repo / "redcon.toml").read_text(encoding="utf-8")
+    assert "https://github.com/natiixnt/redcon/blob/main/docs/configuration.md" in config
+    assert "ContextBudget" not in config
+    assert "github.com/redcon/" not in config
     assert (repo / "policy.toml").exists()
     assert (repo / ".github" / "workflows" / "redcon-pr-audit.yml").exists()
 

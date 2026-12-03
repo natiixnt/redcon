@@ -1,7 +1,7 @@
 # Redcon Plan
 
 Task: refactor auth exports
-Repository: /home/dev/ContextBudget/examples/language-aware/repo
+Repository: /home/dev/redcon/examples/language-aware/repo
 Scanned files: 3
 
 ## Ranked Relevant Files

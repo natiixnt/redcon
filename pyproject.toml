@@ -38,6 +38,9 @@ pro = ["cryptography>=42"]
 tokenizers = ["tiktoken>=0.7"]
 redis = ["redis>=5.0"]
 gateway = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
+# 1.x only. As of mcp 2.3.0 (October 2026) the low-level Server dropped
+# @server.list_tools / @server.call_tool, which redcon/mcp/server.py uses.
+# Those decorators are still present on mcp 1.30.0, the newest 1.x release.
 mcp = ["mcp>=1.0,<2.0"]
 # Optional full-spec JSON Schema validation for `redcon validate`. The core
 # ships a built-in checker covering the keywords the packaged schemas use, so

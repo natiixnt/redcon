@@ -226,7 +226,7 @@ For brand-new sessions or single-shot `plan` calls, V26 is a no-op.
 
 Stale-lock-in stress test (task drift, "add caching helper" -> "fix grep
 compressor JSON parser"):
-- Cold A top-1: `redcon-benchmarks/tasks/add-caching.json`
+- Cold A top-1: `redcon-benchmarks/tasks/add-caching.json` (path recorded from that session's checkout; this repository has no `redcon-benchmarks/` tree. The published caching task is `docs/benchmarks/add-caching.json`)
 - Cold B top-1: `redcon/cmd/compressors/grep_compressor.py`
 - B with implicit boost from A (no decay, no Jaccard reset): top-1 still
   `grep_compressor.py`. The keyword stack of relevance.py dominates a 1.25x

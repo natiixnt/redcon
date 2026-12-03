@@ -2,11 +2,15 @@
 
 ## Repository Description
 
-Deterministic context packing and budget enforcement for coding-agent workflows (CLI + Python API).
+See [social-copy.md](social-copy.md). Suggested GitHub About text:
+
+Deterministic context budgeting for coding agents. Ranks, compresses, and packs a repository under a token budget. CLI, MCP server, VS Code extension, and the context-eval benchmark. Source-available (FSL-1.1-MIT).
+
+Suggested homepage: https://pypi.org/project/redcon/
 
 ## Tagline
 
-Stop sending your whole repository to the model.
+Stop sending your coding agent the whole repository.
 
 ## Demo Scenarios (Short Narratives)
 
@@ -23,11 +27,11 @@ During a broad service refactor, the team runs `benchmark` to compare naive, top
 
 ### Tweet
 
-Redcon is source-available infrastructure for token-aware coding-agent workflows: deterministic context packing, cache reuse, strict policy gates, diff + benchmark artifacts, and a reusable Python API. Stop sending your whole repo to the model.
+See [social-copy.md](social-copy.md). The short version: Redcon packs the repository context a coding agent actually needs. `pip install "redcon[mcp]" && redcon init`. Published token-reduction floor on this repo is 83% (later runs 93.6-94.9%). context-eval file coverage is 43.8% vs 29.8% for keywords. Source-available, FSL-1.1-MIT.
 
 ### Hacker News Description
 
-Redcon reduces context waste in coding-agent workflows. Instead of sending broad repository slices, it deterministically ranks files, compresses context, reuses cache, and enforces token/risk policies in CI. It ships as a CLI and Python API, outputs machine-readable artifacts (`run.json`, diff, benchmark), and stays local-first. Telemetry is optional, disabled by default, and includes no network sink in OSS.
+See [social-copy.md](social-copy.md). Name the license as FSL-1.1-MIT, and attach the 83% figure to the methodology page.
 
 ## Launch Checklist
 

@@ -8,7 +8,7 @@ Reproducible evidence of token savings when using Redcon's optimised context sel
 |-----------|-------|
 | Token budget | 8,000 |
 | Top files | 20 |
-| Dataset repo | `/home/dev/ContextBudget/benchmarks/dataset` |
+| Dataset repo | `/home/dev/redcon/benchmarks/dataset` |
 | Generated | 2026-07-07T18:51:44.333100+00:00 |
 
 ## Results

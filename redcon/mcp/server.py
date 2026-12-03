@@ -2,13 +2,20 @@
 Redcon MCP server - stdio transport for integration with Claude Code,
 Cursor, Windsurf, and other MCP-compatible agents.
 
-Exposes 6 tools:
+Exposes 9 tools:
   - redcon_rank: score and rank files by task relevance
   - redcon_overview: lightweight repo map grouped by directory
   - redcon_compress: compressed single-file content for cheap inspection
   - redcon_search: regex search scoped to ranked files or full repo
   - redcon_budget: plan file packing within a token budget
+  - redcon_structural_search: ast-grep structural search
+  - redcon_repo_map: signatures for the top ranked files
+  - redcon_quality_check: compress a command and run the quality harness
   - redcon_run: run a shell command and return its output compressed
+
+redcon_run and redcon_quality_check stay disabled unless
+REDCON_MCP_ENABLE_RUN=1 is set. The server uses the mcp 1.x low-level
+Server decorators (list_tools, call_tool); mcp 2.x removed them.
 """
 
 from __future__ import annotations
