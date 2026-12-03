@@ -28,9 +28,9 @@ def test_example_repo_ranking_matches_readme(tmp_path: Path) -> None:
     data = RedconEngine().plan(task=_TASK, repo=str(repo))
     paths = [r["path"] for r in data["ranked_files"]]
     assert paths[:5] == [
+        "src/orders/service.py",
         "src/orders/api.py",
         "src/orders/repository.py",
-        "src/orders/service.py",
         "src/orders/main.py",
         "src/orders/models.py",
     ]

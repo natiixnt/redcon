@@ -154,6 +154,15 @@ REDCON_ARTIFACT_GLOBS: tuple[str, ...] = (
     ".redcon_cache.json",
 )
 
+# Editor and patch leftovers. Always excluded, same as redcon's own artifacts,
+# so a `module.py.orig` backup cannot outrank `module.py`.
+NOISE_FILE_GLOBS: tuple[str, ...] = (
+    "*.orig",
+    "*.bak",
+    "*~",
+    "*.swp",
+)
+
 
 def _default_internal_paths() -> set[str]:
     return {CACHE_FILE, RUN_HISTORY_FILE, SCAN_INDEX_FILE} | _LEGACY_CACHE_FILES
@@ -653,7 +662,12 @@ def refresh_scan_index(
     # Secret files (credentials, keys, .env) are excluded by default so a pack
     # can never leak them to an LLM; set scan.exclude_secrets=false to override.
     secret_globs = DEFAULT_SECRET_GLOBS if exclude_secrets else ()
-    for extra in (*REDCON_ARTIFACT_GLOBS, *secret_globs, *_gitignore_globs(repo_path)):
+    for extra in (
+        *REDCON_ARTIFACT_GLOBS,
+        *NOISE_FILE_GLOBS,
+        *secret_globs,
+        *_gitignore_globs(repo_path),
+    ):
         if extra not in ignore_patterns:
             ignore_patterns.append(extra)
     ignored_directories = ignore_dirs if ignore_dirs is not None else set(DEFAULT_IGNORE_DIRS)

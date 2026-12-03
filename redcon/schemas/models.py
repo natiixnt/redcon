@@ -473,6 +473,10 @@ DEFAULT_IGNORE_DIRS = {
     "__pycache__",
     ".venv",
     "venv",
+    # Backup trees are not source. They show up next to real modules in
+    # long-lived working copies and otherwise outrank the file to edit.
+    "backup",
+    "backups",
 }
 
 # Files that commonly hold credentials. These are excluded from the scan

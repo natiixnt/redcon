@@ -28,6 +28,7 @@ from redcon.schemas.models import (
     RunReport,
     TokenEstimatorReport,
 )
+from redcon.scorers.cochange import load_cochange
 from redcon.telemetry.pricing import DEFAULT_MODEL, compute_run_costs
 
 
@@ -264,6 +265,10 @@ def run_score_stage(
         recent = _get_git_recent_paths(repo, config.score.git_recent_commits)
         if recent:
             scorer_options["recent_paths"] = recent
+    if repo is not None:
+        cochange = load_cochange(repo)
+        if cochange:
+            scorer_options["cochange"] = cochange
     if changed_files:
         scorer_options["changed_paths"] = {
             _normalize_changed_path(p) for p in changed_files if str(p).strip()

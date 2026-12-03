@@ -37,15 +37,15 @@ redcon plan "add an order cancellation endpoint" --repo examples/service-repo
 The top-ranked files, in order, are:
 
 ```
-1. src/orders/api.py
-2. src/orders/repository.py
-3. src/orders/service.py
+1. src/orders/service.py
+2. src/orders/api.py
+3. src/orders/repository.py
 4. src/orders/main.py
 5. src/orders/models.py
 ```
 
-`api.py` (the handler layer), `service.py` (which owns `cancel_order`) and
-their import neighbours rise to the top; the leaf `models.py` follows.
+`service.py` owns `cancel_order` and ranks first. `api.py` (the handler) and
+`repository.py` follow, then the entrypoint and `models.py`.
 
 ### 2. Pack context under a budget
 
