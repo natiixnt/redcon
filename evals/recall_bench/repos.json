@@ -1,0 +1,12 @@
+{
+  "click": {
+    "url": "https://github.com/pallets/click.git",
+    "sha": "934813e4d421071a1b3db3973c02fe2721359a6e",
+    "ref": "8.1.8"
+  },
+  "itsdangerous": {
+    "url": "https://github.com/pallets/itsdangerous.git",
+    "sha": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+    "ref": "2.2.0"
+  }
+}

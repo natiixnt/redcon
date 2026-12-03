@@ -1,0 +1,1131 @@
+{
+  "tasks": 24,
+  "summary": {
+    "redcon": {
+      "recall@5": 0.875,
+      "recall@10": 0.9792,
+      "recall@20": 1.0,
+      "tokens@5": 34770.9,
+      "seed_tokens@5": 411.1,
+      "recall@5_minus_rg": 0.4167
+    },
+    "rg": {
+      "recall@5": 0.4583,
+      "recall@10": 0.6667,
+      "recall@20": 0.7083,
+      "tokens@5": 29414.2
+    },
+    "bm25": {
+      "recall@5": 0.5625,
+      "recall@10": 0.6042,
+      "recall@20": 0.6875,
+      "tokens@5": 13497.1
+    }
+  },
+  "rows": [
+    {
+      "id": "click-nosuchoption-en",
+      "truth": [
+        "src/click/exceptions.py",
+        "src/click/parser.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 48014,
+          "top5": [
+            "src/click/parser.py",
+            "src/click/core.py",
+            "src/click/exceptions.py",
+            "src/click/termui.py",
+            "src/click/utils.py"
+          ],
+          "seed_tokens@5": 594
+        },
+        "rg": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "recall@20": 1.0,
+          "tokens@5": 59385,
+          "top5": [
+            "src/click/core.py",
+            "CHANGES.rst",
+            "src/click/parser.py",
+            "tests/test_options.py",
+            "docs/options.rst"
+          ]
+        },
+        "bm25": {
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 30447,
+          "top5": [
+            "src/click/parser.py",
+            "docs/advanced.rst",
+            "CHANGES.rst",
+            "src/click/utils.py",
+            "tests/test_commands.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "click-split-arg-en",
+      "truth": [
+        "src/click/parser.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 49646,
+          "top5": [
+            "src/click/parser.py",
+            "src/click/shell_completion.py",
+            "src/click/core.py",
+            "src/click/types.py",
+            "src/click/formatting.py"
+          ],
+          "seed_tokens@5": 498
+        },
+        "rg": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 55724,
+          "top5": [
+            "src/click/core.py",
+            "docs/commands.rst",
+            "CHANGES.rst",
+            "src/click/_termui_impl.py",
+            "src/click/testing.py"
+          ]
+        },
+        "bm25": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 13229,
+          "top5": [
+            "src/click/shell_completion.py",
+            "tests/test_parser.py",
+            "src/click/parser.py",
+            "src/click/exceptions.py",
+            "docs/upgrading.rst"
+          ]
+        }
+      }
+    },
+    {
+      "id": "click-password-en",
+      "truth": [
+        "src/click/decorators.py",
+        "src/click/termui.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 45365,
+          "top5": [
+            "src/click/decorators.py",
+            "src/click/core.py",
+            "src/click/__init__.py",
+            "src/click/termui.py",
+            "src/click/testing.py"
+          ],
+          "seed_tokens@5": 458
+        },
+        "rg": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "recall@20": 1.0,
+          "tokens@5": 56869,
+          "top5": [
+            "CHANGES.rst",
+            "src/click/decorators.py",
+            "docs/options.rst",
+            "src/click/core.py",
+            "docs/commands.rst"
+          ]
+        },
+        "bm25": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "recall@20": 1.0,
+          "tokens@5": 26402,
+          "top5": [
+            "docs/options.rst",
+            "src/click/decorators.py",
+            "docs/quickstart.rst",
+            "CHANGES.rst",
+            "examples/repo/repo.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "click-progress-pl",
+      "truth": [
+        "src/click/_termui_impl.py",
+        "src/click/termui.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 51957,
+          "top5": [
+            "src/click/termui.py",
+            "src/click/types.py",
+            "src/click/shell_completion.py",
+            "src/click/core.py",
+            "src/click/formatting.py"
+          ],
+          "seed_tokens@5": 361
+        },
+        "rg": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "recall@20": 0.5,
+          "tokens@5": 7078,
+          "top5": [
+            "src/click/termui.py"
+          ]
+        },
+        "bm25": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 0,
+          "top5": []
+        }
+      }
+    },
+    {
+      "id": "click-wrap-pl",
+      "truth": [
+        "src/click/_textwrap.py",
+        "src/click/formatting.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "recall@20": 1.0,
+          "tokens@5": 52380,
+          "top5": [
+            "src/click/termui.py",
+            "src/click/formatting.py",
+            "src/click/utils.py",
+            "src/click/types.py",
+            "src/click/core.py"
+          ],
+          "seed_tokens@5": 385
+        },
+        "rg": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 22415,
+          "top5": [
+            "docs/shell-completion.rst",
+            ".github/workflows/lock.yaml",
+            "CHANGES.rst",
+            "docs/advanced.rst",
+            "docs/complex.rst"
+          ]
+        },
+        "bm25": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 0,
+          "top5": []
+        }
+      }
+    },
+    {
+      "id": "click-lazyfile-pl",
+      "truth": [
+        "src/click/utils.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 30692,
+          "top5": [
+            "src/click/utils.py",
+            "src/click/types.py",
+            "src/click/termui.py",
+            "src/click/parser.py",
+            "src/click/shell_completion.py"
+          ],
+          "seed_tokens@5": 381
+        },
+        "rg": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 0,
+          "top5": []
+        },
+        "bm25": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 0,
+          "top5": []
+        }
+      }
+    },
+    {
+      "id": "click-badparam-pl",
+      "truth": [
+        "src/click/exceptions.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 28325,
+          "top5": [
+            "src/click/types.py",
+            "src/click/termui.py",
+            "src/click/utils.py",
+            "src/click/shell_completion.py",
+            "src/click/exceptions.py"
+          ],
+          "seed_tokens@5": 369
+        },
+        "rg": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 20531,
+          "top5": [
+            "tests/test_basic.py",
+            "tests/test_options.py",
+            "tests/test_termui.py",
+            "tests/test_types.py",
+            "tests/test_utils.py"
+          ]
+        },
+        "bm25": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 0,
+          "top5": []
+        }
+      }
+    },
+    {
+      "id": "click-shell-pl",
+      "truth": [
+        "src/click/shell_completion.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 28352,
+          "top5": [
+            "src/click/shell_completion.py",
+            "src/click/types.py",
+            "src/click/utils.py",
+            "src/click/termui.py",
+            "src/click/formatting.py"
+          ],
+          "seed_tokens@5": 350
+        },
+        "rg": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 51354,
+          "top5": [
+            "docs/shell-completion.rst",
+            "src/click/shell_completion.py",
+            "CHANGES.rst",
+            "tests/test_shell_completion.py",
+            "src/click/core.py"
+          ]
+        },
+        "bm25": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 22990,
+          "top5": [
+            "docs/shell-completion.rst",
+            "tests/test_shell_completion.py",
+            "src/click/shell_completion.py",
+            "CHANGES.rst",
+            "docs/virtualenv.rst"
+          ]
+        }
+      }
+    },
+    {
+      "id": "click-datetime-pl",
+      "truth": [
+        "src/click/types.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 51930,
+          "top5": [
+            "src/click/types.py",
+            "src/click/exceptions.py",
+            "src/click/core.py",
+            "src/click/shell_completion.py",
+            "src/click/termui.py"
+          ],
+          "seed_tokens@5": 399
+        },
+        "rg": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 9591,
+          "top5": [
+            "src/click/types.py",
+            "tests/typing/typing_aliased_group.py",
+            "tests/typing/typing_confirmation_option.py",
+            "tests/typing/typing_group_kw_options.py",
+            "tests/typing/typing_help_option.py"
+          ]
+        },
+        "bm25": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 12940,
+          "top5": [
+            "tests/test_info_dict.py",
+            "src/click/__init__.py",
+            "src/click/types.py",
+            "tests/test_imports.py",
+            "docs/api.rst"
+          ]
+        }
+      }
+    },
+    {
+      "id": "click-editor-pl",
+      "truth": [
+        "src/click/_termui_impl.py",
+        "src/click/termui.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 52380,
+          "top5": [
+            "src/click/termui.py",
+            "src/click/utils.py",
+            "src/click/types.py",
+            "src/click/formatting.py",
+            "src/click/core.py"
+          ],
+          "seed_tokens@5": 383
+        },
+        "rg": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 0,
+          "top5": []
+        },
+        "bm25": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 0,
+          "top5": []
+        }
+      }
+    },
+    {
+      "id": "click-ansi-pl",
+      "truth": [
+        "src/click/_compat.py",
+        "src/click/termui.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 23341,
+          "top5": [
+            "src/click/termui.py",
+            "src/click/utils.py",
+            "src/click/_compat.py",
+            "src/click/testing.py",
+            "src/click/formatting.py"
+          ],
+          "seed_tokens@5": 329
+        },
+        "rg": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 31068,
+          "top5": [
+            "src/click/termui.py",
+            "CHANGES.rst",
+            "docs/utils.rst",
+            "src/click/_compat.py",
+            "src/click/testing.py"
+          ]
+        },
+        "bm25": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 16228,
+          "top5": [
+            "examples/colors/colors.py",
+            "docs/utils.rst",
+            "src/click/termui.py",
+            "examples/termui/termui.py",
+            "src/click/_compat.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "click-confirm-pl",
+      "truth": [
+        "src/click/decorators.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 28460,
+          "top5": [
+            "src/click/termui.py",
+            "src/click/utils.py",
+            "src/click/types.py",
+            "src/click/parser.py",
+            "src/click/formatting.py"
+          ],
+          "seed_tokens@5": 384
+        },
+        "rg": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 53776,
+          "top5": [
+            "src/click/core.py",
+            "src/click/parser.py",
+            "CHANGES.rst",
+            "src/click/termui.py",
+            "docs/arguments.rst"
+          ]
+        },
+        "bm25": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 0,
+          "top5": []
+        }
+      }
+    },
+    {
+      "id": "click-winconsole-en",
+      "truth": [
+        "src/click/_winconsole.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 21997,
+          "top5": [
+            "src/click/_winconsole.py",
+            "src/click/utils.py",
+            "src/click/_compat.py",
+            "src/click/testing.py",
+            "src/click/_termui_impl.py"
+          ],
+          "seed_tokens@5": 515
+        },
+        "rg": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 29964,
+          "top5": [
+            "src/click/_winconsole.py",
+            "CHANGES.rst",
+            "src/click/_termui_impl.py",
+            "src/click/utils.py",
+            "src/click/_compat.py"
+          ]
+        },
+        "bm25": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 1.0,
+          "tokens@5": 17838,
+          "top5": [
+            "src/click/utils.py",
+            "docs/utils.rst",
+            "docs/wincmd.rst",
+            "src/click/_compat.py",
+            "tests/test_utils.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "click-group-en",
+      "truth": [
+        "src/click/core.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 51255,
+          "top5": [
+            "src/click/core.py",
+            "src/click/decorators.py",
+            "src/click/shell_completion.py",
+            "src/click/testing.py",
+            "src/click/types.py"
+          ],
+          "seed_tokens@5": 408
+        },
+        "rg": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 53224,
+          "top5": [
+            "src/click/core.py",
+            "docs/commands.rst",
+            "CHANGES.rst",
+            "docs/advanced.rst",
+            "docs/complex.rst"
+          ]
+        },
+        "bm25": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 53224,
+          "top5": [
+            "docs/commands.rst",
+            "docs/complex.rst",
+            "docs/advanced.rst",
+            "CHANGES.rst",
+            "src/click/core.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "click-pager-pl",
+      "truth": [
+        "src/click/_termui_impl.py",
+        "src/click/termui.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 52380,
+          "top5": [
+            "src/click/termui.py",
+            "src/click/formatting.py",
+            "src/click/utils.py",
+            "src/click/core.py",
+            "src/click/types.py"
+          ],
+          "seed_tokens@5": 356
+        },
+        "rg": {
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 50240,
+          "top5": [
+            "CHANGES.rst",
+            "tests/test_formatting.py",
+            "src/click/core.py",
+            "src/click/termui.py",
+            ".github/ISSUE_TEMPLATE/config.yml"
+          ]
+        },
+        "bm25": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "recall@20": 1.0,
+          "tokens@5": 13796,
+          "top5": [
+            ".devcontainer/devcontainer.json",
+            "docs/utils.rst",
+            "src/click/termui.py",
+            "docs/documentation.rst",
+            "docs/quickstart.rst"
+          ]
+        }
+      }
+    },
+    {
+      "id": "click-choice-en",
+      "truth": [
+        "src/click/types.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 54297,
+          "top5": [
+            "src/click/core.py",
+            "src/click/types.py",
+            "src/click/termui.py",
+            "src/click/parser.py",
+            "src/click/shell_completion.py"
+          ],
+          "seed_tokens@5": 594
+        },
+        "rg": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 63724,
+          "top5": [
+            "docs/options.rst",
+            "CHANGES.rst",
+            "src/click/core.py",
+            "tests/test_options.py",
+            "src/click/types.py"
+          ]
+        },
+        "bm25": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 31347,
+          "top5": [
+            "CHANGES.rst",
+            "docs/options.rst",
+            "src/click/types.py",
+            "src/click/exceptions.py",
+            "docs/parameters.rst"
+          ]
+        }
+      }
+    },
+    {
+      "id": "click-testing-en",
+      "truth": [
+        "src/click/testing.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 44825,
+          "top5": [
+            "src/click/testing.py",
+            "src/click/core.py",
+            "tests/test_testing.py",
+            "tests/test_commands.py",
+            "src/click/utils.py"
+          ],
+          "seed_tokens@5": 427
+        },
+        "rg": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 51781,
+          "top5": [
+            "CHANGES.rst",
+            "src/click/testing.py",
+            "tests/test_testing.py",
+            "tests/test_commands.py",
+            "src/click/core.py"
+          ]
+        },
+        "bm25": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 24099,
+          "top5": [
+            "tests/test_testing.py",
+            "src/click/testing.py",
+            "docs/testing.rst",
+            "CHANGES.rst",
+            "tests/test_utils.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "click-missing-pl",
+      "truth": [
+        "src/click/exceptions.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 52353,
+          "top5": [
+            "src/click/exceptions.py",
+            "src/click/core.py",
+            "src/click/types.py",
+            "src/click/termui.py",
+            "src/click/utils.py"
+          ],
+          "seed_tokens@5": 477
+        },
+        "rg": {
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 44132,
+          "top5": [
+            "CHANGES.rst",
+            "src/click/core.py",
+            "docs/shell-completion.rst",
+            "src/click/__init__.py",
+            ".github/workflows/lock.yaml"
+          ]
+        },
+        "bm25": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 25228,
+          "top5": [
+            "src/click/__init__.py",
+            "src/click/exceptions.py",
+            "tests/test_arguments.py",
+            "CHANGES.rst",
+            "tests/test_options.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "itsdangerous-urlsafe-en",
+      "truth": [
+        "src/itsdangerous/url_safe.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 7105,
+          "top5": [
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/__init__.py",
+            "src/itsdangerous/timed.py",
+            "tests/test_itsdangerous/test_url_safe.py"
+          ],
+          "seed_tokens@5": 407
+        },
+        "rg": {
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 8360,
+          "top5": [
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/signer.py",
+            "docs/serializer.rst",
+            "tests/test_itsdangerous/test_signer.py",
+            "docs/signer.rst"
+          ]
+        },
+        "bm25": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 7567,
+          "top5": [
+            "docs/serializer.rst",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/url_safe.py",
+            "docs/concepts.rst",
+            "tests/test_itsdangerous/test_signer.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "itsdangerous-timed-pl",
+      "truth": [
+        "src/itsdangerous/exc.py",
+        "src/itsdangerous/timed.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 6543,
+          "top5": [
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/__init__.py",
+            "src/itsdangerous/signer.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ],
+          "seed_tokens@5": 349
+        },
+        "rg": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 4304,
+          "top5": [
+            "src/itsdangerous/timed.py",
+            "tests/test_itsdangerous/test_timed.py",
+            "docs/timed.rst",
+            "src/itsdangerous/__init__.py",
+            "src/itsdangerous/exc.py"
+          ]
+        },
+        "bm25": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 4030,
+          "top5": [
+            "src/itsdangerous/timed.py",
+            "tests/test_itsdangerous/test_timed.py",
+            "docs/timed.rst",
+            "src/itsdangerous/exc.py",
+            "docs/exceptions.rst"
+          ]
+        }
+      }
+    },
+    {
+      "id": "itsdangerous-serializer-pl",
+      "truth": [
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/signer.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 9318,
+          "top5": [
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/url_safe.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/__init__.py",
+            "src/itsdangerous/signer.py"
+          ],
+          "seed_tokens@5": 298
+        },
+        "rg": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "recall@20": 0.5,
+          "tokens@5": 9784,
+          "top5": [
+            "docs/serializer.rst",
+            "src/itsdangerous/serializer.py",
+            "tests/test_itsdangerous/test_serializer.py",
+            "CHANGES.rst",
+            "docs/concepts.rst"
+          ]
+        },
+        "bm25": {
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "recall@20": 0.5,
+          "tokens@5": 8068,
+          "top5": [
+            "tests/test_itsdangerous/test_serializer.py",
+            "docs/serializer.rst",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/url_safe.py",
+            "tests/test_itsdangerous/test_timed.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "itsdangerous-b64-en",
+      "truth": [
+        "src/itsdangerous/encoding.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 5770,
+          "top5": [
+            "src/itsdangerous/encoding.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/__init__.py",
+            "src/itsdangerous/url_safe.py"
+          ],
+          "seed_tokens@5": 358
+        },
+        "rg": {
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 11629,
+          "top5": [
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/timed.py",
+            "docs/concepts.rst",
+            "CHANGES.rst"
+          ]
+        },
+        "bm25": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 9101,
+          "top5": [
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/encoding.py",
+            "docs/index.rst"
+          ]
+        }
+      }
+    },
+    {
+      "id": "itsdangerous-badsig-pl",
+      "truth": [
+        "src/itsdangerous/exc.py",
+        "src/itsdangerous/signer.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 9492,
+          "top5": [
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/timed.py",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/signer.py",
+            "src/itsdangerous/__init__.py"
+          ],
+          "seed_tokens@5": 394
+        },
+        "rg": {
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 10426,
+          "top5": [
+            "CHANGES.rst",
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/serializer.py",
+            "src/itsdangerous/timed.py",
+            "tests/test_itsdangerous/test_serializer.py"
+          ]
+        },
+        "bm25": {
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 7397,
+          "top5": [
+            "src/itsdangerous/exc.py",
+            "src/itsdangerous/timed.py",
+            "docs/serializer.rst",
+            "tests/test_itsdangerous/test_serializer.py",
+            "CHANGES.rst"
+          ]
+        }
+      }
+    },
+    {
+      "id": "click-path-type-pl",
+      "truth": [
+        "src/click/types.py"
+      ],
+      "arms": {
+        "redcon": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 28325,
+          "top5": [
+            "src/click/types.py",
+            "src/click/utils.py",
+            "src/click/termui.py",
+            "src/click/shell_completion.py",
+            "src/click/exceptions.py"
+          ],
+          "seed_tokens@5": 393
+        },
+        "rg": {
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "tokens@5": 583,
+          "top5": [
+            "tests/typing/typing_aliased_group.py",
+            "tests/typing/typing_confirmation_option.py",
+            "tests/typing/typing_group_kw_options.py",
+            "tests/typing/typing_help_option.py",
+            "tests/typing/typing_options.py"
+          ]
+        },
+        "bm25": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "recall@20": 0.0,
+          "tokens@5": 0,
+          "top5": []
+        }
+      }
+    }
+  ]
+}

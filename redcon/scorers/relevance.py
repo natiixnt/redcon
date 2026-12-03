@@ -7,10 +7,18 @@ import re
 from collections import defaultdict
 
 from redcon.config import ScoreSettings
-from redcon.core.text import task_keywords
+from redcon.core.text import task_keywords, tokenize
 from redcon.schemas.models import FileRecord, RankedFile
 from redcon.scorers.history import TaskSimilarityCallable, compute_historical_adjustments
 from redcon.scorers.import_graph import build_import_graph
+from redcon.scorers.lexical import (
+    bm25_query_terms,
+    bm25_scores,
+    build_doc,
+    extract_identifiers,
+    lexicon_expansions,
+    term_hit_weight,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -93,6 +101,7 @@ def score_files(
     dirty_paths: set[str] | None = None,
     recent_paths: dict[str, float] | None = None,
     changed_paths: set[str] | None = None,
+    cochange: dict[str, dict[str, int]] | None = None,
 ) -> list[RankedFile]:
     """Score files for a task using deterministic keyword and import-graph heuristics."""
 
@@ -103,15 +112,20 @@ def score_files(
 
     cfg = settings if settings is not None else ScoreSettings()
     keywords = task_keywords(task)
+    identifiers = extract_identifiers(task)
+    docs = {record.path: build_doc(record) for record in files}
+    raw_bm25 = bm25_scores(bm25_query_terms(task), docs)
+    bm25_peak = max(raw_bm25.values(), default=0.0)
 
     heuristic_scores: dict[str, float] = {}
+    lexical_scores: dict[str, float] = {}
     reasons_by_path: dict[str, list[str]] = {}
     breakdowns: dict[str, dict[str, float]] = {}
 
     for record in files:
         # Handle None values in file metadata gracefully (use defaults)
         path_lower = (record.path or "").lower()
-        preview_lower = (record.content_preview or "").lower()
+        doc = docs[record.path]
         score = 0.0
         reasons: list[str] = []
         breakdown: dict[str, float] = {}
@@ -124,34 +138,89 @@ def score_files(
                 )
                 _add_reason(reasons, f"critical path keyword '{critical_keyword}'")
 
-        path_tokens = _path_tokens(path_lower)
-        symbols_lower = (record.symbol_names or "").lower()
+        path_tokens = doc.path_tokens or list(_path_tokens(path_lower))
+        symbols_lower = tokenize(record.symbol_names or "")
         for keyword in keywords:
-            path_hits = path_lower.count(keyword)
-            preview_hits = preview_lower.count(keyword)
-            symbol_hits = symbols_lower.count(keyword) if symbols_lower else 0
-            if path_hits:
-                delta = cfg.path_keyword_weight * path_hits
+            path_weight = term_hit_weight(path_tokens, keyword)
+            # A literal path substring still counts for multi-segment names
+            # ("auth" inside "auth_middleware.py") when tokenization split it.
+            if path_weight <= 0 and len(keyword) >= 4 and keyword in path_lower:
+                path_weight = 1.0
+            content_weight = term_hit_weight(doc.body_tokens, keyword)
+            symbol_weight = term_hit_weight(symbols_lower, keyword) if symbols_lower else 0.0
+            if path_weight > 0:
+                delta = cfg.path_keyword_weight * min(path_weight, 3.0)
                 score += delta
                 breakdown["path_keyword"] = breakdown.get("path_keyword", 0) + delta
                 _add_reason(reasons, f"path contains '{keyword}'")
-            elif tokens_matching := [t for t in path_tokens if keyword.startswith(t)]:
+            elif tokens_matching := [
+                t for t in _path_tokens(path_lower) if len(t) >= 5 and keyword.startswith(t)
+            ]:
                 delta = cfg.path_keyword_weight * 0.6
                 score += delta
                 breakdown["path_keyword"] = breakdown.get("path_keyword", 0) + delta
                 _add_reason(
                     reasons, f"path abbreviation '{tokens_matching[0]}' matches '{keyword}'"
                 )
-            if preview_hits:
-                delta = min(cfg.content_keyword_cap, cfg.content_keyword_weight * preview_hits)
+            if content_weight > 0:
+                delta = min(cfg.content_keyword_cap, cfg.content_keyword_weight * content_weight)
                 score += delta
                 breakdown["content_keyword"] = breakdown.get("content_keyword", 0) + delta
                 _add_reason(reasons, f"content mentions '{keyword}'")
-            if symbol_hits and not preview_hits:
-                delta = min(cfg.content_keyword_cap, cfg.symbol_name_weight * symbol_hits)
+            if symbol_weight > 0 and content_weight <= 0:
+                delta = min(cfg.content_keyword_cap, cfg.symbol_name_weight * symbol_weight)
                 score += delta
                 breakdown["symbol_match"] = breakdown.get("symbol_match", 0) + delta
                 _add_reason(reasons, f"defines symbol matching '{keyword}'")
+
+        identifier_total = 0.0
+        for ident in identifiers:
+            in_content = ident in doc.raw_lower
+            in_path = ident in path_lower
+            if not in_content and not in_path:
+                continue
+            delta = 0.0
+            if in_content:
+                delta += 4.0
+                # A definition outranks a file that only imports or calls it.
+                if (
+                    f"def {ident}" in doc.raw_lower
+                    or f"class {ident}" in doc.raw_lower
+                    or f"function {ident}" in doc.raw_lower
+                    or f"func {ident}" in doc.raw_lower
+                ):
+                    delta += 3.0
+            if in_path:
+                delta += 2.0
+            identifier_total += delta
+            _add_reason(reasons, f"exact identifier '{ident}'")
+        if identifier_total > 0:
+            identifier_total = min(16.0, identifier_total)
+            score += identifier_total
+            breakdown["identifier"] = identifier_total
+
+        if bm25_peak > 0:
+            # Kept smaller than the history cap (3) so a repeated prior
+            # selection can still overturn a close lexical call.
+            bm25_delta = 1.0 * (raw_bm25.get(record.path, 0.0) / bm25_peak)
+            if bm25_delta >= 0.05:
+                score += bm25_delta
+                breakdown["bm25"] = round(bm25_delta, 3)
+                _add_reason(reasons, "bm25 term match")
+
+        lexicon_hits = 0
+        for keyword in keywords:
+            for alt in lexicon_expansions(keyword):
+                if (
+                    term_hit_weight(doc.body_tokens, alt) > 0
+                    or term_hit_weight(doc.path_tokens, alt) > 0
+                ):
+                    lexicon_hits += 1
+        if lexicon_hits:
+            lexicon_delta = min(3.0, 1.4 * lexicon_hits)
+            score += lexicon_delta
+            breakdown["lexicon"] = round(lexicon_delta, 3)
+            _add_reason(reasons, "translated term match")
 
         name = record.path.rsplit("/", 1)[-1].lower()
         signals = cfg.signal_files
@@ -186,6 +255,14 @@ def score_files(
                 breakdown["git_recent"] = delta
                 _add_reason(reasons, "recently committed")
 
+        lexical_scores[record.path] = (
+            breakdown.get("path_keyword", 0.0)
+            + breakdown.get("content_keyword", 0.0)
+            + breakdown.get("symbol_match", 0.0)
+            + breakdown.get("identifier", 0.0)
+            + breakdown.get("bm25", 0.0)
+            + breakdown.get("lexicon", 0.0)
+        )
         heuristic_scores[record.path] = score
         reasons_by_path[record.path] = reasons
         breakdowns[record.path] = breakdown
@@ -226,6 +303,7 @@ def score_files(
                 path
                 for path, score in heuristic_scores.items()
                 if score >= cfg.graph_seed_score_threshold
+                and lexical_scores.get(path, 0.0) >= 1.0
             }
             for record in files:
                 path = record.path
@@ -242,22 +320,45 @@ def score_files(
         graph = build_import_graph(files, entrypoint_filenames=cfg.entrypoint_filenames)
 
         # Graph propagation model:
-        # 1) Find seed files from high base scores.
-        # 2) Award deterministic bonuses to one-hop neighbors.
-        # 3) Keep explanations tied to specific graph relationships.
+        # 1) Seed only files with a real lexical hit (not merely "is code"
+        #    or "is imported by app.py").
+        # 2) One-hop neighbors get a bonus. Hubs that import many modules
+        #    are decayed by out-degree so they cannot outrank the hit.
+        # 3) Two hops get a smaller bonus and never fan out through a hub.
         seed_paths = {
             path
             for path, score in heuristic_scores.items()
             if score >= cfg.graph_seed_score_threshold
+            and lexical_scores.get(path, 0.0) >= 1.0
         }
         if not seed_paths:
-            # Fallback seed for sparse tasks: top positive base score only.
             positive = sorted(
-                [(path, score) for path, score in heuristic_scores.items() if score > 0],
+                (
+                    (path, lexical)
+                    for path, lexical in lexical_scores.items()
+                    if lexical > 0
+                ),
                 key=lambda item: (-item[1], item[0]),
             )
             if positive:
                 seed_paths = {positive[0][0]}
+
+        one_hop: set[str] = set()
+        for seed in seed_paths:
+            one_hop |= graph.outgoing.get(seed, set())
+            one_hop |= graph.incoming.get(seed, set())
+        one_hop -= seed_paths
+        two_hop: set[str] = set()
+        for node in one_hop:
+            # A hub (app.py importing the world) must not spread relevance
+            # to every module it happens to import.
+            if len(graph.outgoing.get(node, ())) > 8:
+                continue
+            two_hop |= graph.outgoing.get(node, set())
+            two_hop |= graph.incoming.get(node, set())
+        two_hop -= seed_paths
+        two_hop -= one_hop
+        two_hop -= graph.entrypoints
 
         for record in files:
             path = record.path
@@ -284,6 +385,9 @@ def score_files(
                 bonus = min(
                     cfg.graph_bonus_cap, cfg.graph_depends_on_relevant_bonus * len(outbound_to_seed)
                 )
+                out_degree = len(graph.outgoing.get(path, ()))
+                if out_degree >= 6:
+                    bonus *= 6.0 / out_degree
                 score += bonus
                 graph_total += bonus
                 _add_reason(
@@ -293,12 +397,20 @@ def score_files(
             adjacent_entrypoints = (
                 graph.incoming.get(path, set()) | graph.outgoing.get(path, set())
             ) & graph.entrypoints
-            if adjacent_entrypoints:
+            # Adjacency to app.py/main.py is not evidence on its own. Only a
+            # file that already matches the task gets the small nudge.
+            if adjacent_entrypoints and lexical_scores.get(path, 0.0) >= 1.0:
                 score += cfg.graph_entrypoint_adjacency_bonus
                 graph_total += cfg.graph_entrypoint_adjacency_bonus
                 _add_reason(
                     reasons, _format_graph_reason("adjacent to entrypoint", adjacent_entrypoints)
                 )
+
+            if path in two_hop:
+                bonus = min(0.8, cfg.graph_depends_on_relevant_bonus * 0.45)
+                score += bonus
+                graph_total += bonus
+                _add_reason(reasons, "near a relevant file")
 
             if graph_total > 0:
                 bd["import_graph"] = round(graph_total, 3)
@@ -306,6 +418,47 @@ def score_files(
 
             heuristic_scores[path] = score
             reasons_by_path[path] = reasons
+
+    if cochange and files:
+        lexical_seeds = {
+            path
+            for path, lexical in lexical_scores.items()
+            if lexical >= 1.0 and heuristic_scores.get(path, 0.0) >= cfg.graph_seed_score_threshold
+        }
+        if not lexical_seeds:
+            lexical_seeds = {
+                path
+                for path, lexical in lexical_scores.items()
+                if lexical == max(lexical_scores.values(), default=0.0) and lexical > 0
+            }
+        rel_of = {
+            record.path: (record.relative_path or record.path) for record in files
+        }
+        path_of = {rel: path for path, rel in rel_of.items()}
+        for seed in lexical_seeds:
+            partners = cochange.get(rel_of.get(seed, ""), {})
+            if len(partners) > 25:
+                continue
+            for other_rel, count in partners.items():
+                if count < 2:
+                    continue
+                other = path_of.get(other_rel)
+                if other is None or other in lexical_seeds:
+                    continue
+                if len(cochange.get(other_rel, {})) > 25:
+                    continue
+                bd = breakdowns.setdefault(other, {})
+                already = bd.get("cochange", 0.0)
+                room = max(0.0, 1.5 - already)
+                bonus = min(room, min(1.0, 0.3 * count))
+                if bonus <= 0:
+                    continue
+                heuristic_scores[other] = heuristic_scores.get(other, 0.0) + bonus
+                bd["cochange"] = round(already + bonus, 3)
+                _add_reason(
+                    reasons_by_path.setdefault(other, []),
+                    "changes alongside a relevant file",
+                )
 
     # -- Changed-file targeting --
     # Files named as changed (and their one-hop import-graph neighbours) get a
@@ -363,9 +516,10 @@ def score_files(
         historical_score = historical_adjustments.get(record.path, None)
         historical_value = historical_score.score if historical_score is not None else 0.0
         combined_score = round(heuristic_scores[record.path] + historical_value, 3)
-        # Clamp final score to 0.0-10.0 range
-        combined_score = max(0.0, min(10.0, combined_score))
-        heuristic_score = max(0.0, min(10.0, heuristic_score))
+        # Floor at 0. A hard cap of 10 flattened every file that matched a few
+        # common terms, so recall@k fell back to sorting by path.
+        combined_score = max(0.0, combined_score)
+        heuristic_score = max(0.0, heuristic_score)
         if combined_score <= 0:
             continue
         reasons = reasons_by_path[record.path]

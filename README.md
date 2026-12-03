@@ -65,6 +65,9 @@ redcon init --no-mcp
 # Rank files relevant to a task
 redcon plan "add rate limiting to auth API" --repo .
 
+# Pre-seed a worker prompt with the selected paths and symbol signatures
+redcon plan "add rate limiting to auth API" --repo . --format seed
+
 # Pack context under a token budget
 redcon pack "refactor payment flow" --repo . --max-tokens 30000
 
@@ -119,6 +122,32 @@ tool packs the same token budget. Current results (33 tasks, 24k budget):
 Rerun it on any repo: `python context-eval/run.py --repo /path/to/repo`.
 Methodology, limitations, and how to add your own tool:
 [context-eval/README.md](context-eval/README.md).
+
+## Benchmark: recall@k
+
+File ranking is scored separately from token-budget coverage. [`evals/recall_bench/`](evals/recall_bench/run.py) measures recall@5/10/20 and the tokens in the top 5 whole files. Ground truth is the file that implements the behavior. Tasks are natural language, including Polish, over two public repositories pinned in [`evals/recall_bench/repos.json`](evals/recall_bench/repos.json): click 8.1.8 (`934813e4`) and itsdangerous 2.2.0 (`096c8d42`). The rg arm is plain ASCII keywords (path hits x5, content hits capped at 5). BM25 is the same tokenizer with no stemming and no Polish lexicon.
+
+24 tasks, measured on this change against the parent ranker:
+
+| Arm | recall@5 | recall@10 | recall@20 | whole-file tokens@5 |
+|-----|--------:|----------:|----------:|--------------------:|
+| redcon before | 0.563 | 0.854 | 0.979 | 31821 |
+| redcon after | **0.875** | **0.979** | **1.000** | 34771 |
+| rg keyword | 0.458 | 0.667 | 0.708 | 29414 |
+| BM25 | 0.563 | 0.604 | 0.688 | 13497 |
+
+recall@5 moved from 0.563 to 0.875. The gap over rg is +0.417 (was +0.104). Whole-file tokens went up because the new ranking selects the real modules, and several of those modules are large. `redcon plan --format seed` does not paste those files whole: the mean seed prompt for the top 5 is 411 tokens, with symbol signatures instead of the body when a file is over 250 lines. Per-task rows from this run are in [`evals/recall_bench/results/public.json`](evals/recall_bench/results/public.json).
+
+```bash
+python evals/recall_bench/prepare.py
+python evals/recall_bench/run.py
+
+# Local only. First user prompt is the task, Read/Edit/Write file_path is truth.
+python evals/recall_bench/run.py \
+  --transcripts ~/.claude/projects \
+  --repo /path/to/repo \
+  --truth-tools edit,write
+```
 
 ## MCP Integration (Pull Model)
 
