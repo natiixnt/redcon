@@ -505,11 +505,26 @@ def cmd_plan(args: argparse.Namespace) -> int:
     write_json(json_path, data)
     md_path.write_text(render_plan_markdown(data), encoding="utf-8")
 
-    _qprint(args, f"Wrote plan JSON: {json_path}")
-    _qprint(args, f"Wrote plan Markdown: {md_path}")
-    for idx, item in enumerate(data["ranked_files"][:10], start=1):
-        _qprint(args, f"{idx}. {item['path']} (score={item['score']})")
-    _qprint(args, f"Done in {_fmt_elapsed(t0)}")
+    fmt = getattr(args, "format", "human") or "human"
+    seed_limit = getattr(args, "seed_files", None) or 8
+    if fmt == "json":
+        print(_json_mod.dumps(data, indent=2, ensure_ascii=False))
+    elif fmt == "seed":
+        from redcon.core.seed import render_seed_prompt
+
+        print(render_seed_prompt(data, limit=seed_limit), end="")
+    elif fmt == "paths":
+        for item in data["ranked_files"][:seed_limit]:
+            print(item["path"])
+    else:
+        _qprint(args, f"Wrote plan JSON: {json_path}")
+        _qprint(args, f"Wrote plan Markdown: {md_path}")
+        for idx, item in enumerate(data["ranked_files"][:10], start=1):
+            _qprint(args, f"{idx}. {item['path']} (score={item['score']})")
+        _qprint(args, f"Done in {_fmt_elapsed(t0)}")
+    if fmt != "human":
+        _qprint(args, f"Wrote plan JSON: {json_path}", file=sys.stderr)
+        _qprint(args, f"Wrote plan Markdown: {md_path}", file=sys.stderr)
     return 0
 
 
@@ -3039,6 +3054,23 @@ def _register_planning_commands(sub: argparse._SubParsersAction) -> None:
     plan.add_argument(
         "--config",
         help="Optional path to config TOML (default: <repo>/redcon.toml).",
+    )
+    plan.add_argument(
+        "--format",
+        choices=["human", "json", "seed", "paths"],
+        default="human",
+        help=(
+            "human writes the plan and prints the top 10. "
+            "json prints the plan JSON. "
+            "seed prints a worker prompt (paths plus symbol signatures). "
+            "paths prints one selected path per line."
+        ),
+    )
+    plan.add_argument(
+        "--seed-files",
+        type=int,
+        default=8,
+        help="How many files to include with --format seed or paths (default: 8).",
     )
     plan.set_defaults(func=cmd_plan)
 

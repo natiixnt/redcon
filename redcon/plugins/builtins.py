@@ -37,6 +37,7 @@ def _builtin_relevance_score(
         dirty_paths=options.get("dirty_paths"),
         recent_paths=options.get("recent_paths"),
         changed_paths=options.get("changed_paths"),
+        cochange=options.get("cochange"),
     )
 
 
