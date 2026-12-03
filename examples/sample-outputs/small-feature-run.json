@@ -65,6 +65,6 @@
       "score": 0.35
     }
   ],
-  "repo": "/home/dev/ContextBudget/examples/small-feature/repo",
+  "repo": "/home/dev/redcon/examples/small-feature/repo",
   "task": "add caching to search API"
 }

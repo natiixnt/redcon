@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug to help us improve ContextBudget
+about: Report a bug to help us improve Redcon
 title: "[BUG] "
 labels: bug
 assignees: ''
@@ -28,7 +28,7 @@ What actually happened.
 
 - OS: [e.g. Ubuntu 22.04, macOS 14]
 - Python version: [e.g. 3.11]
-- ContextBudget version: [e.g. 0.5.0]
+- Redcon version: [e.g. 1.18.0] (`redcon --version`)
 
 ## Additional Context
 

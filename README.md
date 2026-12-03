@@ -2,9 +2,15 @@
 
 # Redcon
 
-**Deterministic context budgeting for AI coding agents**
+**Stop sending your coding agent the whole repository.**
 
-Stop sending agents 200k tokens of irrelevant code. Redcon scores, compresses, and packs repo context so your agent gets what it actually needs.
+Redcon ranks the files a task needs, compresses them, and packs the result under a token budget. Local and deterministic: no embeddings, and no model call in the loop.
+
+```bash
+pip install "redcon[mcp]" && redcon init
+```
+
+[Quick start](#quick-start) · [Numbers](#measured-on-this-repository) · [MCP setup](#mcp-client-setup) · [Docs](docs/)
 
 [![PyPI](https://img.shields.io/pypi/v/redcon)](https://pypi.org/project/redcon/)
 [![Tests](https://github.com/natiixnt/redcon/actions/workflows/test.yml/badge.svg)](https://github.com/natiixnt/redcon/actions/workflows/test.yml)
@@ -12,19 +18,74 @@ Stop sending agents 200k tokens of irrelevant code. Redcon scores, compresses, a
 [![VS Code Extension](https://img.shields.io/badge/VS%20Code-Marketplace-blue)](https://marketplace.visualstudio.com/items?itemName=redcon.redcon)
 [![License: FSL-1.1-MIT](https://img.shields.io/badge/license-FSL--1.1--MIT-blue.svg)](LICENSE)
 
-[Install](#install) - [Quick Start](#quick-start) - [How It Works](#how-it-works) - [Docs](docs/)
-
 </div>
+
+<p align="center">
+  <img src="vscode-redcon/media/dashboard-dark.png" alt="Redcon VS Code analytics: budget used, tokens saved this run, and per-file compression" width="720">
+</p>
+
+> **TODO (launch):** record a terminal GIF of `redcon plan` then `redcon pack` on this repository and save it as `docs/assets/demo.gif`. Shot list: [`docs/assets/SHOTLIST.md`](docs/assets/SHOTLIST.md), items 1 and 2. The image above is the VS Code extension analytics view.
+
+## Measured on this repository
+
+| Result | Figure |
+| --- | --- |
+| Token reduction | **83%** fewer input tokens is the published floor: an earlier, smaller checkout of this repo, 512k tokens scanned and 88k packed. A later five-task run measured **93.6–94.9%**. [Method](docs/methodology.md). |
+| Which files | **43.8%** of the files a real commit touched, inside a 24,000-token budget, across 33 commits. Keyword matching reached 29.8%. Aider's repo map reached 15.3%. [context-eval](context-eval/README.md). |
+| Command output | A 8,078-token `git diff` fixture compresses **97.3%** at the compact level. [All 20 compressors](docs/benchmarks/cmd/). |
+
+These runs are on this repository, which includes large generated fixtures. Smaller repositories save less. `redcon pack` prints a receipt for the tree you point it at.
+
+## MCP client setup
+
+`redcon init` writes these files. `redcon` must be on the agent's `PATH` (`pip install "redcon[mcp]"`).
+
+Claude Code (`.mcp.json`), Cursor (`.cursor/mcp.json`), and Windsurf (`~/.codeium/windsurf/mcp_config.json`) share one shape. Gemini, Junie, and Cline use the same `mcpServers` object in their own config files.
+
+```json
+{
+  "mcpServers": {
+    "redcon": {
+      "command": "redcon",
+      "args": ["mcp", "serve"]
+    }
+  }
+}
+```
+
+VS Code (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "redcon": {
+      "type": "stdio",
+      "command": "redcon",
+      "args": ["mcp", "serve"]
+    }
+  }
+}
+```
+
+Codex CLI (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.redcon]
+command = "redcon"
+args = ["mcp", "serve"]
+```
+
+Zed uses a `context_servers.redcon` entry with `"env": {}` in `~/.config/zed/settings.json`. Paths and the full tool list: [MCP and hooks](docs/mcp-and-hooks.md).
 
 ---
 
 ## The Problem
 
 AI coding agents burn tokens on irrelevant context. You either:
-- Dump the whole repo and pay for 200k input tokens per request, or
+- Dump the whole repo and pay for a huge input on every request, or
 - Let the agent grep blindly and waste tool calls figuring out where to look
 
-Redcon solves both. It ranks files by task relevance, compresses them with language-aware strategies (full, snippet, symbol extraction, summary), and packs the result under your token budget. Deterministic, local-first, no embeddings. One MCP server covers Claude Code, Cursor, Windsurf, Cline and Zed; a plain CLI covers CI. Measured on this repository it cuts input tokens by more than 83% at the same task coverage ([methodology](docs/methodology.md)).
+Redcon ranks files by task relevance, compresses them with language-aware strategies (full, snippet, symbol extraction, summary), and packs the result under your token budget. Deterministic, local-first, no embeddings. One MCP server covers Claude Code, Cursor, Windsurf, Cline, and Zed; a plain CLI covers CI. The reduction figures above are measured on this repository ([methodology](docs/methodology.md)).
 
 ## Punch above your plan
 
@@ -70,6 +131,9 @@ redcon pack "refactor payment flow" --repo . --max-tokens 30000
 
 # Compare compression strategies
 redcon benchmark "add caching" --repo .
+
+# Task-independent map of the repo (no task, capped at 2k tokens)
+redcon brief --repo .
 
 # Audit a PR for context growth
 redcon pr-audit --repo . --base origin/main --head HEAD
@@ -135,8 +199,8 @@ Instead of pushing a 30k-token blob to your agent, Redcon exposes 9 MCP tools th
 | `redcon_search` | Regex search scoped to ranked files or full repo |
 | `redcon_structural_search` | ast-grep structural search - patterns match the AST, not text |
 | `redcon_budget` | Plan fitting files within a token budget |
-| `redcon_run` | Run a shell command, return its output compressed |
-| `redcon_quality_check` | Run a command and verify the compressed output against the quality harness |
+| `redcon_run` | Run a shell command and return its output compressed. Off unless `REDCON_MCP_ENABLE_RUN=1` |
+| `redcon_quality_check` | Run a command and verify the compressed output against the quality harness. Same off-by-default gate as `redcon_run` |
 
 Typical agent flow uses ~5k tokens for exploration instead of 30k for a blob. The agent itself decides what to read in full.
 
@@ -149,20 +213,19 @@ Config gets written automatically to:
 
 Source files are only half the bloat. The other half is command output: `git diff`, `pytest`, `cargo test`, `grep`, `ls -R`. Redcon's `redcon_run` MCP tool (and `redcon run` CLI) wraps the call, parses the output, and returns a budget-aware compressed view that preserves every fact the agent actually needs.
 
-Headline reductions on representative inputs:
+Headline reductions on the large fixture of each schema in [`docs/benchmarks/cmd/`](docs/benchmarks/cmd/) (generated 2026-04-27). Compact is the level agents use. Fixtures under about 80 raw tokens are omitted: the format header can make those outputs larger, and each schema page records that.
 
 | Compressor | Fixture | Raw tokens | Compact | Ultra |
-|------------|---------|-----------:|---------|-------|
-| `git diff` | 12 files, 240 hunks | 8,078 | **97.0%** | 99.5% |
-| `pytest` | 30 failures + 200 passes | 2,555 | **73.8%** | 99.2% |
-| `grep`/`rg` | 600 matches across 50 files | 7,015 | **76.9%** | 99.9% |
-| `find` | 500 paths | 3,398 | **81.3%** | 99.8% |
-| `ls -R` | 30 dirs x 15 files | 1,543 | **33.5%** | 99.0% |
-| `kubectl events` | 200-row CrashLoopBackOff | ~5,000 | **91.5%** | 99.5% |
-| `py-spy collapsed` | 200 stacks | 2,385 | **90.0%** | 99.0% |
-| `json-line log` | 200 NDJSON records | 6,038 | **91.1%** | 98.0% |
-| `coverage report` | 50-file grid | 738 | **73.2%** | 95.0% |
-| `psql EXPLAIN ANALYZE` | 11-node Postgres plan | 435 | **71.3%** | 93.3% |
+|------------|---------|-----------:|--------:|------:|
+| `git diff` | `git_diff_huge` | 8,078 | **97.3%** | 99.5% |
+| `pytest` | `pytest_massive` | 2,555 | **83.8%** | 99.2% |
+| `grep`/`rg` | `grep_massive` | 7,015 | **79.7%** | 99.9% |
+| `find` | `find_massive` | 3,398 | **81.3%** | 99.8% |
+| `ls -R` | `ls_huge` | 1,543 | **33.5%** | 99.0% |
+| `py-spy collapsed` | `profiler_typical` | 2,366 | **89.2%** | 99.0% |
+| `json-line log` | `json_log_typical` | 6,014 | **91.2%** | 99.6% |
+| `coverage report` | `coverage_typical` | 738 | **73.2%** | 95.8% |
+| `psql EXPLAIN ANALYZE` | `sql_explain_postgres` | 421 | **70.3%** | 93.6% |
 
 Quality is enforced separately. Every compressor declares `must_preserve_patterns` (file paths in a diff, failing test names in pytest, branch name in `git status`, slowest node operator in EXPLAIN); the M8 quality harness rejects any compressor whose compact output drops a fact present in the raw input. Run it as a CI step:
 
@@ -176,15 +239,15 @@ redcon run "git diff" --quality-floor compact --max-output-tokens 4000
 
 ### Cross-call dimension
 
-Beyond per-call compression, four layers compose across an agent session:
+Beyond per-call compression, these layers compose across an agent session:
 
-- **Path aliases** (V41): repeated paths like `redcon/cmd/pipeline.py` collapse to `f001` on later mentions. Lazy first-use, never net-negative.
-- **Content reference ledger** (V43): paragraph-shaped blocks above 6 cl100k tokens get session-stable `{ref:001}` aliases on second-and-later occurrences. Empirically 23% of session output had block-level overlap.
-- **Symbol aliases** (V49): CamelCase types / multi-word snake_case identifiers (>=8 chars) collapse to `c001` aliases the same way paths do. Empirically 72% of distinct symbols recur >=2 times per session.
-- **Snapshot delta vs prior call** (V47): when the same argv runs twice, ship only the delta. Schema-aware renderers for `pytest` (set-diff over failure names), `git_diff` (file-set with per-file +/- counts), and `coverage` (per-file pp moves) win meaningfully over generic line-diff. Always picks `min(cost_delta, cost_abs)` so non-regressive by construction.
+- **Path aliases** (V41): repeated paths like `redcon/cmd/pipeline.py` collapse to `f001` on later mentions. Lazy first-use, never net-negative. In the five recorded sessions, 43% of distinct paths appear at least twice.
+- **Content reference ledger** (V43): paragraph-shaped blocks above 6 cl100k tokens get session-stable `{ref:001}` aliases on second-and-later occurrences. Those sessions show 26.7% average overlap of 3-line shingles across calls.
+- **Symbol aliases** (V49): CamelCase types / multi-word snake_case identifiers (>=8 chars) collapse to `c001` aliases the same way paths do. In those sessions, 81% of distinct symbols occur at least twice.
+- **Snapshot delta vs prior call** (V47): when the same argv runs twice, ship only the delta. Schema-aware renderers cover `pytest` (set-diff over failure names), `git_diff` (file-set with per-file +/- counts), and `coverage` (per-file percentage-point moves), alongside a generic line-diff. The renderer sends `min(cost_delta, cost_abs)`, so a delta goes out only when it is smaller.
 - **Invariant cert** (V93): every COMPACT/VERBOSE output stamps `mp_sha=<16hex>` over the sorted multiset of `(pattern, capture)` extracted from raw. Auditors recompute the cert against the compressed text to detect spurious additions or capture thinning - upgrades the existing must-preserve boolean to set-equality.
 
-Empirical measurement on 5 simulated agent sessions (`benchmarks/measure_sessions.py`): the cross-call layers add **+8.3% session-level saving** on top of the per-call compressors, with **+15% on heavy-overlap sessions** (debugging, search-and-edit) and near-zero on distinct-content sessions. V85 adversarial GA fuzzer ratchets all 20 schemas as a hard CI gate (`REDCON_V85_ENFORCE=1`).
+Five simulated sessions from `benchmarks/measure_sessions.py` are written up in [`benchmarks/session_measurements.md`](benchmarks/session_measurements.md): 17,938 raw tokens compressed to 7,781. The V85 adversarial fuzzer ratchets all 20 schemas as a CI gate (`REDCON_V85_ENFORCE=1` in [`.github/workflows/test.yml`](.github/workflows/test.yml)).
 
 ## VS Code Extension
 
@@ -260,7 +323,7 @@ Full reference: [docs/python-api.md](docs/python-api.md).
 
 - **Deterministic scoring**: keyword match, import graph, file role (test/docs/prod), git history
 - **Language-aware compression**: Python, TypeScript, JavaScript, Go, Rust, Java, and more
-- **Command output compression**: 20 compressors covering git, test runners, grep/rg, listings, lint, docker, pkg-install, kubectl, profilers, JSON logs, coverage, SQL EXPLAIN, and bundle stats - 70-99% reduction at compact level
+- **Command output compression**: 20 compressors covering git, test runners, grep/rg, listings, lint, docker, pkg-install, kubectl, profilers, JSON logs, coverage, SQL EXPLAIN, and bundle stats. On the large fixtures, compact reduction runs from 33.5% (`ls`) to 97.3% (`git diff`)
 - **Incremental scanning**: cached file metadata with git-aware change detection
 - **Multi-repo workspaces**: single task, multiple repos, shared config
 - **Budget policies**: enforce max tokens, quality risk levels, file counts in CI

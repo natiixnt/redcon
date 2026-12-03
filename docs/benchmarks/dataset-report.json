@@ -1,7 +1,7 @@
 {
   "command": "dataset",
   "generated_at": "2026-07-07T18:51:46.614583+00:00",
-  "repo": "/home/dev/ContextBudget/benchmarks/dataset",
+  "repo": "/home/dev/redcon/benchmarks/dataset",
   "task_count": 4,
   "aggregate": {
     "total_baseline_tokens": 48912,
@@ -20,7 +20,7 @@
       "benchmark": {
         "command": "benchmark",
         "task": "Add Redis caching to reduce redundant database queries and improve response times",
-        "repo": "/home/dev/ContextBudget/benchmarks/dataset",
+        "repo": "/home/dev/redcon/benchmarks/dataset",
         "max_tokens": 8000,
         "top_files": 20,
         "baseline_full_context_tokens": 12228,
@@ -266,7 +266,7 @@
       "benchmark": {
         "command": "benchmark",
         "task": "Add JWT authentication middleware to protect API routes and validate user sessions",
-        "repo": "/home/dev/ContextBudget/benchmarks/dataset",
+        "repo": "/home/dev/redcon/benchmarks/dataset",
         "max_tokens": 8000,
         "top_files": 20,
         "baseline_full_context_tokens": 12228,
@@ -512,7 +512,7 @@
       "benchmark": {
         "command": "benchmark",
         "task": "Refactor the database layer to use a repository pattern for better separation of concerns",
-        "repo": "/home/dev/ContextBudget/benchmarks/dataset",
+        "repo": "/home/dev/redcon/benchmarks/dataset",
         "max_tokens": 8000,
         "top_files": 20,
         "baseline_full_context_tokens": 12228,
@@ -758,7 +758,7 @@
       "benchmark": {
         "command": "benchmark",
         "task": "Add rate limiting middleware to API endpoints to prevent abuse and ensure fair usage",
-        "repo": "/home/dev/ContextBudget/benchmarks/dataset",
+        "repo": "/home/dev/redcon/benchmarks/dataset",
         "max_tokens": 8000,
         "top_files": 20,
         "baseline_full_context_tokens": 12228,

@@ -92,6 +92,6 @@
       "score": 0.35
     }
   ],
-  "repo": "/home/dev/ContextBudget/examples/large-refactor/repo",
+  "repo": "/home/dev/redcon/examples/large-refactor/repo",
   "task": "large service layer refactor"
 }

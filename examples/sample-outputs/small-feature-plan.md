@@ -1,7 +1,7 @@
 # Redcon Plan
 
 Task: add caching to search API
-Repository: /home/dev/ContextBudget/examples/small-feature/repo
+Repository: /home/dev/redcon/examples/small-feature/repo
 Scanned files: 3
 
 ## Ranked Relevant Files

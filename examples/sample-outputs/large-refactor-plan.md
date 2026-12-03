@@ -1,7 +1,7 @@
 # Redcon Plan
 
 Task: large service layer refactor
-Repository: /home/dev/ContextBudget/examples/large-refactor/repo
+Repository: /home/dev/redcon/examples/large-refactor/repo
 Scanned files: 3
 
 ## Ranked Relevant Files

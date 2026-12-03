@@ -2,10 +2,10 @@
 
 ```text
 $ redcon watch --repo examples/small-feature/repo --once
-Watching repository: /home/dev/ContextBudget/examples/small-feature/repo
+Watching repository: /home/dev/redcon/examples/small-feature/repo
 Polling interval: 1.00s
-Scan index: /home/dev/ContextBudget/examples/small-feature/repo/.redcon/scan-index.json
-Initial scan: repo=/home/dev/ContextBudget/examples/small-feature/repo tracked=2 included=2 reused=0 added=2 updated=0 removed=0
+Scan index: /home/dev/redcon/examples/small-feature/repo/.redcon/scan-index.json
+Initial scan: repo=/home/dev/redcon/examples/small-feature/repo tracked=2 included=2 reused=0 added=2 updated=0 removed=0
 added[src/cache.py, src/search_api.py]
 ```
 

@@ -26,9 +26,10 @@ python3 -m pip install -e .[dev]
 ```bash
 cd your-project
 
-# One-command setup: writes redcon.toml, registers the MCP server for
-# detected agents (Claude Code, Cursor, Windsurf, VS Code, Codex,
-# Gemini) and updates AGENTS.md.
+# One-command setup: writes redcon.toml and registers the MCP server.
+# Claude Code, Cursor, and Windsurf are always registered. VS Code,
+# Codex, Gemini, Junie, Cline, and Zed are registered when detected.
+# Also updates AGENTS.md.
 redcon init
 
 # Check the environment (optional deps, MCP registration, config)

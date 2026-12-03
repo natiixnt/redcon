@@ -1,7 +1,7 @@
 # Redcon Pack Report
 
 Task: refactor auth exports
-Repository: /home/dev/ContextBudget/examples/language-aware/repo
+Repository: /home/dev/redcon/examples/language-aware/repo
 Max tokens: 30000
 
 ## Budget
