@@ -7,8 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-05
+
 ### Added
 
+- File ranking now combines BM25 over file content, Polish term handling
+  (diacritics folding, light stemming and a Polish to English term lexicon), exact identifier
+  matching, and co-change history. On the 24-task recall benchmark
+  (`evals/recall_bench/`, click 8.1.8 and itsdangerous 2.2.0, tasks in English and
+  Polish) recall@5 went from 0.563 to 0.875, recall@10 from 0.854 to 0.979 and
+  recall@20 from 0.979 to 1.000. The same run gives 0.458 recall@5 for a plain
+  keyword search and 0.563 for BM25 alone. Whole-file tokens in the top 5 rose
+  from 31,821 to 34,771 because the new ranking picks larger real modules.
+- `redcon plan --format seed` prints the selected paths and symbol signatures
+  as a prompt prefix for a worker agent (mean 411 tokens for the top 5 files).
+- Recall benchmark harness in `evals/recall_bench/`, with pinned public
+  repositories and per-task results in `evals/recall_bench/results/public.json`.
 - `redcon brief`: a deterministic, task-independent repository brief (module
   geography, central modules, entry points, test layout, build and config
   files), capped at 2,000 tokens by default. `redcon brief --check PATH` exits
@@ -37,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   percentages in the README now match `docs/benchmarks/cmd` (generated
   2026-04-27). The previous table quoted figures, including a kubectl-events
   91.5% and a +8.3% cross-call saving, that are not in those artifacts.
+- GitHub Actions and `vscode-redcon` npm dependencies updated.
 - Dependabot: the npm entry pointed at `/dashboard`, which is not in this
   repository. It now covers `vscode-redcon`, and Dockerfiles are included.
 
